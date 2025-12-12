@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "client/package.json",
+      "use": "@vercel/static-build",
+      "config": { "distDir": "dist" }
+    }
+  ],
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/api/health", "dest": "/api/health.js" },
+    { "src": "/api/reviews", "dest": "/api/reviews.js" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
+

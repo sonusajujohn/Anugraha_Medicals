@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ring: 0 0% 0%;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition-colors shadow-soft;
+}
+.btn-primary {
+  @apply bg-brand-blue text-white hover:bg-blue-600;
+}
+.btn-outline {
+  @apply border border-blue-200 text-brand-blue hover:bg-blue-50;
+}
+.badge {
+  @apply inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium shadow;
+}
+
