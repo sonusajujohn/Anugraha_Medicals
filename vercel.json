@@ -5,13 +5,12 @@
       "src": "client/package.json",
       "use": "@vercel/static-build",
       "config": { "distDir": "dist" }
-    }
+    },
+    { "src": "api/**/*.js", "use": "@vercel/node" }
   ],
   "routes": [
     { "handle": "filesystem" },
-    { "src": "/api/health", "dest": "/api/health.js" },
-    { "src": "/api/reviews", "dest": "/api/reviews.js" },
+    { "src": "/api/(.*)", "dest": "/api/$1.js" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
-
